@@ -1,0 +1,26 @@
+<c-container class="vh-100 d-flex flex-column justify-content-center align-items-center bg-light">
+  <div class="text-center bg-white p-5 rounded shadow-sm border">
+    <div class="mb-4">
+      <svg cIcon name="cilBank" size="7xl" class="text-primary"></svg>
+    </div>
+    <h1 class="display-5 fw-bold text-dark">Institución Financiera</h1>
+    <p class="text-secondary mb-5 lead">
+      Bienvenido a nuestro sistema de turnos. <br> Seleccione una opción.
+    </p>
+    <div class="d-grid gap-3 col-12 col-md-10 mx-auto">
+      <a cButton color="primary" size="lg" routerLink="/generar" class="d-flex align-items-center justify-content-center shadow-sm">
+        <svg cIcon name="cilTags" class="me-3"></svg>
+        Generar Turno
+      </a>
+      <a cButton color="dark" variant="outline" size="lg" routerLink="/consultar" class="d-flex align-items-center justify-content-center">
+        <svg cIcon name="cilMagnifyingGlass" class="me-3"></svg>
+        Consultar o Cancelar
+      </a>
+    </div>
+    <div class="mt-5 pt-3 border-top">
+      <a routerLink="/display" class="text-decoration-none text-secondary small">
+        <span class="align-middle">Ir a Pantalla de Sala (Admin)</span>
+      </a>
+    </div>
+  </div>
+</c-container>

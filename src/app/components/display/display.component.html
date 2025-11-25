@@ -1,0 +1,36 @@
+<div class="container-fluid vh-100 p-0">
+  <c-row class="g-0 h-100">
+    <c-col md="8" class="p-4 d-flex flex-column" style="background-color: #f0f2f5;">
+      <h1 class="display-3 text-center mb-4 text-primary">En Atención</h1>
+      <c-table [responsive]="true" class="flex-grow-1" bordered>
+        <thead cTableColor="primary">
+          <tr>
+            <th scope="col" class="display-5 text-center py-3">Turno</th>
+            <th scope="col" class="display-5 text-center py-3">Módulo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let turn of (attendingTurns$ | async); let i = index" 
+              [ngClass]="{'bg-success-light': i === 0}" class="animate__animated animate__flash">
+            <td class="display-1 fw-bolder text-center align-middle">{{ turn.id }}</td>
+            <td class="display-1 fw-bolder text-center align-middle">{{ turn.assignedDesk }}</td>
+          </tr>
+        </tbody>
+      </c-table>
+    </c-col>
+    <c-col md="4" class="p-4 bg-dark text-white d-flex flex-column">
+      <div class="text-center mb-4">
+        <h3 class="display-6">Institución Financiera</h3>
+      </div>
+      <h2 class="text-center mb-3">Próximos Turnos</h2>
+      <ul class="list-group list-group-flush flex-grow-1">
+         <li *ngIf="(upcomingTurns$ | async)?.length === 0" class="list-group-item bg-dark text-secondary text-center h4">
+            No hay turnos en espera
+         </li>
+        <li *ngFor="let turn of (upcomingTurns$ | async)" class="list-group-item bg-dark text-white display-6 text-center py-3">
+          {{ turn.id }}
+        </li>
+      </ul>
+    </c-col>
+  </c-row>
+</div>

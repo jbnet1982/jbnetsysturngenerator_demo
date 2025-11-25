@@ -1,0 +1,83 @@
+<c-container fluid class="vh-100 d-flex flex-column justify-content-center bg-light">
+  <c-row class="justify-content-center">
+    <c-col md="8" lg="6" xl="5">
+      <div class="mb-3">
+        <a routerLink="/" cButton color="secondary" variant="ghost" class="ps-0 text-decoration-none fw-semibold">
+          <svg cIcon name="cilArrowLeft" class="me-2"></svg>
+          Volver al Inicio
+        </a>
+      </div>
+      <c-card class="border-0 shadow-sm mb-4">
+        <c-card-header class="bg-dark text-white py-3">
+          <h2 class="h5 mb-0 fw-bold">Consultar Estado</h2>
+        </c-card-header>
+        <c-card-body class="p-4">
+          <form (ngSubmit)="searchTurn()" cForm>
+            <label cLabel for="searchTerm" class="fw-bold text-secondary mb-2">Número de Turno o Documento</label>
+            <c-input-group class="mb-2">
+              <input cFormControl 
+                     id="searchTerm" 
+                     [(ngModel)]="searchTerm" 
+                     name="searchTerm" 
+                     placeholder="Ej. C-101" 
+                     class="form-control-lg"
+                     autocomplete="off"/>
+              <button cButton color="primary" type="submit" [disabled]="isLoading">
+                <c-spinner *ngIf="isLoading" size="sm"></c-spinner>
+                <svg *ngIf="!isLoading" cIcon name="cilSearch"></svg>
+                Buscar
+              </button>
+            </c-input-group>
+          </form>
+        </c-card-body>
+      </c-card>
+      <c-alert color="danger" *ngIf="errorMessage" [dismissible]="true" fade (visibleChange)="errorMessage = null" class="shadow-sm">
+        <svg cIcon name="cilWarning" class="me-2"></svg>
+        {{ errorMessage }}
+      </c-alert>
+      <c-alert color="success" *ngIf="successMessage" [dismissible]="true" fade (visibleChange)="successMessage = null" class="shadow-sm">
+        <svg cIcon name="cilCheckCircle" class="me-2"></svg>
+        {{ successMessage }}
+      </c-alert>
+      <c-card *ngIf="foundTurn" class="border-0 shadow-lg fade-in">
+        <c-card-header class="bg-light border-bottom">
+          <strong>Detalles del Turno</strong>
+        </c-card-header>
+        <c-card-body class="p-4 text-center">
+          
+          <h4 class="text-secondary small text-uppercase">Turno Número</h4>
+          <h1 class="display-3 fw-bold text-primary mb-3">{{ foundTurn.id }}</h1>
+
+          <c-row class="text-start justify-content-center">
+             <c-col md="10">
+               <ul class="list-group list-group-flush">
+                 <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span><svg cIcon name="cilUser" class="me-2 text-secondary"></svg> Cliente:</span>
+                    <span class="fw-semibold">{{ foundTurn.customerName }}</span>
+                 </li>
+                 <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Servicio:</span>
+                    <span class="fw-semibold">{{ foundTurn.service }}</span>
+                 </li>
+                 <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Estado:</span>
+                    <c-badge [color]="getStatusColor(foundTurn.status)" class="fs-6 px-3 py-2 rounded-pill">
+                      {{ foundTurn.status | titlecase }}
+                    </c-badge>
+                 </li>
+               </ul>
+             </c-col>
+          </c-row>
+          <div class="mt-4 pt-3 border-top" *ngIf="foundTurn.status === 'pending'">
+             <button (click)="cancelTurn()" cButton color="danger" variant="outline" class="d-flex align-items-center justify-content-center mx-auto">
+               <svg cIcon name="cilX" class="me-2"></svg>
+               Cancelar Turno
+             </button>
+             <p class="text-muted small mt-2">Esta acción no se puede deshacer.</p>
+          </div>
+        </c-card-body>
+      </c-card>
+
+    </c-col>
+  </c-row>
+</c-container>

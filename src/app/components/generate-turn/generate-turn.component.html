@@ -1,0 +1,74 @@
+<c-container fluid class="vh-100 d-flex flex-column justify-content-center bg-light">  
+  <c-row class="justify-content-center">
+    <c-col md="8" lg="5" xl="4">      
+      <div class="mb-3">
+        <a routerLink="/" cButton color="secondary" variant="ghost" class="ps-0 text-decoration-none fw-semibold">
+          <svg cIcon name="cilArrowLeft" class="me-2"></svg>
+          Volver al Inicio
+        </a>
+      </div>
+      <c-card class="border-0 shadow-lg">
+        <c-card-header class="bg-primary text-white text-center py-4">
+          <h2 class="h4 mb-0 fw-bold">Nuevo Turno</h2>
+          <small class="opacity-75">Ingrese sus datos</small>
+        </c-card-header>        
+        <c-card-body class="p-4">
+          <form [formGroup]="turnForm" (ngSubmit)="onSubmit()" cForm>
+            <div class="mb-4">
+              <label cLabel for="service" class="fw-bold mb-2">Servicio Requerido</label>
+              <select cSelect id="service" formControlName="service" class="form-select-lg">
+                <option value="">Seleccione una opción...</option>
+                <option *ngFor="let service of services$ | async" [value]="service">
+                  {{ service }}
+                </option>
+              </select>
+              <div class="text-danger small mt-1" *ngIf="turnForm.get('service')?.invalid && turnForm.get('service')?.touched">
+                * Requerido
+              </div>
+            </div>
+            <div class="mb-3">
+              <label cLabel for="customerName" class="fw-bold">Nombre Completo</label>
+              <input cFormControl id="customerName" type="text" formControlName="customerName" placeholder="Ej. Juan Pérez" autocomplete="off"/>
+            </div>
+            <div class="mb-4">
+              <label cLabel for="customerId" class="fw-bold">Documento / Cédula</label>
+              <input cFormControl id="customerId" type="text" formControlName="customerId" placeholder="Ej. 1712345678" autocomplete="off"/>
+              <div class="text-danger small mt-1" *ngIf="turnForm.get('customerId')?.invalid && turnForm.get('customerId')?.touched">
+                * Ingrese un número válido
+              </div>
+            </div>
+            <div class="d-grid mt-4">
+              <button cButton color="primary" size="lg" type="submit" [disabled]="isProcessing" class="fw-bold text-uppercase py-3">
+                <span *ngIf="!isProcessing">Obtener Ticket</span>
+                <span *ngIf="isProcessing">
+                   <c-spinner size="sm" class="me-2"></c-spinner> Procesando...
+                </span>
+              </button>
+            </div>
+          </form>
+        </c-card-body>
+      </c-card>
+    </c-col>
+  </c-row>
+</c-container>
+<c-modal id="confirmationModal" [visible]="showConfirmationModal" (visibleChange)="showConfirmationModal = $event" alignment="center" backdrop="static">
+  <c-modal-header class="bg-success text-white border-0 justify-content-center">
+    <h5 c-modal-title class="fw-bold">¡Turno Asignado!</h5>
+  </c-modal-header>
+  <c-modal-body class="text-center py-5">
+    <div class="mb-3">
+       <svg cIcon name="cilCheckCircle" size="7xl" class="text-success"></svg>
+    </div>
+    <p class="lead text-secondary mb-1">Su número de atención es:</p>
+    <h1 class="display-1 fw-bold text-dark my-3">{{ generatedTurn?.id }}</h1>
+    <div class="badge bg-light text-dark border p-2 fs-6 mt-2">
+      Servicio: <strong>{{ generatedTurn?.service }}</strong>
+    </div>
+    <p class="mt-4 small text-muted">Por favor, espere a ser llamado en la pantalla.</p>
+  </c-modal-body>
+  <c-modal-footer class="border-0 d-grid col-10 mx-auto mb-3">
+    <button (click)="closeModalAndReset()" cButton color="success" size="lg" class="text-white fw-bold">
+      Aceptar y Finalizar
+    </button>
+  </c-modal-footer>
+</c-modal>
